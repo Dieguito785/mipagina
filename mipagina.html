@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --morado-oscuro: #2e1065;
+            --morado-principal: #7c3aed;
+            --morado-claro: #ddd6fe;
+            --blanco: #ffffff;
+            --fondo: #f5f3ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--morado-oscuro);
+            overflow-x: hidden;
+        }
+
+        /* --- PÁGINA PRINCIPAL (HOME) --- */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--morado-claro) 0%, #ffffff 100%);
+        }
+
+        .foto-perfil {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--morado-principal);
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+        }
+
+        h1 { font-size: 2rem; color: var(--morado-oscuro); margin-bottom: 5px; }
+        .profesion { color: var(--morado-principal); font-weight: 600; margin-bottom: 20px; }
+        
+        .sobre-mi-box {
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-navegacion {
+            background-color: var(--morado-principal);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-navegacion:active { transform: scale(0.95); }
+
+        /* --- SUBPÁGINA (DETALLES) --- */
+        #detalles {
+            display: none; /* Se oculta al inicio */
+            min-height: 100vh;
+        }
+
+        /* Barra superior fija */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: var(--morado-principal);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .foto-mini {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .nav-info h2 { font-size: 1rem; margin: 0; }
+        .nav-info p { font-size: 0.8rem; opacity: 0.9; }
+
+        .content-section {
+            padding: 30px 20px;
+        }
+
+        h3 {
+            color: var(--morado-principal);
+            border-bottom: 2px solid var(--morado-claro);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        /* Habilidades */
+        .skills-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .skills-list li {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            border-left: 4px solid var(--morado-principal);
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Proyectos */
+        .proyecto-link {
+            display: block;
+            background: white;
+            color: var(--morado-oscuro);
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--morado-claro);
+            transition: background 0.3s;
+        }
+
+        .proyecto-link:hover { background: var(--morado-claro); }
+
+        /* Contacto */
+        .contacto-box {
+            background: var(--morado-oscuro);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .contacto-item { margin-bottom: 15px; font-size: 0.9rem; }
+        .contacto-item span { display: block; color: var(--morado-claro); font-size: 0.75rem; }
+
+        .btn-volver {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: var(--morado-principal);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="home">
+         <img src="perfil.jpeg" alt="Foto de Perfil" class="foto-perfil">
+        <h1>Sofía Darién Fuentes Gaitán</h1>
+        <p class="profesion">Técnica en Programación</p>
+        
+        <div class="Sobre-mi-box">
+            <p>Soy una persona destacable por mi amabilidad, optimismo y dedicación para dar lo mejor de mi, aportando ideas en cuanto decisiones y brindando un espacio organizado trabajando en equipo.</p>
+        </div>
+
+        <button class="btn-navegacion" onclick="mostrarSubpagina()">Ver mi Portafolio</button>
+    </section>
+
+    <section id="detalles">
+        <div class="navbar">
+            <img src="perfil.jpeg" alt="Foto Mini" class="foto-mini">
+            <div class="nav-info">
+                <h2>Sofía Darién Fuentes Gaitán</h2>
+                <p>Técnica en Programación</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h3>Habilidades personales y técnicas</h3>
+            <ul class="skills-list">
+                <li>Trabajadora</li>
+                <li>Disciplinada</li>
+                <li>Inteligente</li>
+                <li>Paciente</li>
+                <li>Programadora en lenguaje de HTML y JavaScript</li>
+                <li>Diseñadora de aplicaciones y sitios web </li>
+            </ul>
+
+            <h3>Proyectos</h3>
+            <a href="https://kind-dune-09ffc251e.6.azurestaticapps.net/perfil.html" class="proyecto-link" target="_blank">
+                <strong> Mapa Interactivo Escolar</strong><br>
+                <small>Proyecto de tesina.</small>
+            </a>
+            <a href="https://danwebb15.wixsite.com/italiani-comida" class="proyecto-link" target="_blank">
+                <strong> Sitio web de comida italiana</strong><br>
+                <small>Proyecto de diseño.</small>
+            </a>
+
+            <div class="contacto-box">
+                <h3>Contacto</h3>
+                <div class="contacto-item">
+                    <span>Email</span>
+                    anaveliagaitanhernandez16@gmail.com
+                </div>
+                <div class="contacto-item">
+                    <span>Teléfono</span>
+                    +52 844 360 2355
+                </div>
+                <div class="contacto-item">
+                    <span>Dirección</span>
+                    Emilio Portes Gil 573 <br>Ampl. Buenos Aires <br> C.P.25076.
+                </div>
+            </div>
+
+            <a href="#" class="btn-volver" onclick="mostrarHome()">← Volver al inicio</a>
+        </div>
+    </section>
+
+    <script>
+        // Función para cambiar de "página" sin recargar
+        function mostrarSubpagina() {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('detalles').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function mostrarHome() {
+            document.getElementById('detalles').style.display = 'none';
+            document.getElementById('home').style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+    </script>
+
+</body>
+</html>
